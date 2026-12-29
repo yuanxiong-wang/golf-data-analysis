@@ -200,8 +200,27 @@
       box-shadow: var(--shadow);
     }
 
-    .latest-results {
+    .latest-results,
+    .stacked-panel {
       margin: 20px 0;
+    }
+
+    .summary-table {
+      position: relative;
+      margin: 16px 0 12px;
+    }
+
+    .definitions {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .summary-download {
+      margin-top: 12px;
+    }
+
+    .subhead {
+      margin-top: 28px;
     }
 
     .source-map {
@@ -489,7 +508,71 @@
       }
     }
 
+    @media (max-width: 860px) {
+      .table-scroll.summary-table {
+        overflow: hidden;
+      }
+
+      .table-scroll.summary-table table {
+        min-width: 0;
+      }
+
+      .summary-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      .summary-table table {
+        display: block;
+      }
+
+      .summary-table tbody {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      }
+
+      .summary-table tbody tr {
+        display: block;
+        padding: 12px 14px;
+        box-shadow: 1px 1px 0 var(--line);
+      }
+
+      .summary-table td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 4px 0;
+        border-bottom: 0;
+        text-align: right;
+      }
+
+      .summary-table td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        text-align: left;
+      }
+
+      .summary-table td:first-child {
+        display: block;
+        padding-bottom: 8px;
+        font-weight: 700;
+        text-align: left;
+      }
+
+      .summary-table td:first-child::before {
+        content: none;
+      }
+    }
+
     @media (max-width: 620px) {
+      .latest-results,
+      .stacked-panel {
+        padding: 16px;
+      }
+
       .wrap {
         width: min(100% - 28px, 1180px);
       }
@@ -546,8 +629,8 @@
             </p>
           </div>
           <p class="note">
-            Recommended use: keep the repository private for stakeholder review because the dataset contains
-            junior-player names and scores, even though the source pages are public.
+            This public page and its downloadable CSVs show only aggregate results, such as field sizes and
+            average scores for each event or leaderboard.
           </p>
         </div>
 
@@ -572,17 +655,62 @@
         <div class="panel latest-results">
           <h2>Latest Results: 2026 Elite Invitational</h2>
           <p>Golfstat added two events to its Junior Golf archive. Both divisions played November 5–7 at the King &amp; Bear Golf Course in St. Augustine, Florida.</p>
-          <ul>
-            <li><strong>Boys:</strong> Warren Stiglitz won with 199 (−14), four strokes clear. <a href="https://results.golfstat.com/public/leaderboards/gsnav.cfm?pg=player&amp;tid=29510">Golfstat boys' leaderboard</a></li>
-            <li><strong>Girls:</strong> Macie Rasmussen won with 204 (−9), six strokes clear. <a href="https://results.golfstat.com/public/leaderboards/gsnav.cfm?pg=player&amp;tid=29511">Golfstat girls' leaderboard</a></li>
-          </ul>
-          <p><a href="data/junior_golf_elite_invitational_2026-12-02.csv">Download the December 2, 2026 results CSV</a> — 96 entries across both boards, including 93 finishers and three withdrawals.</p>
+          <div class="table-scroll summary-table">
+            <table id="elite-summary">
+              <thead>
+                <tr>
+                  <th scope="col">Division</th>
+                  <th scope="col" class="num">Entrants</th>
+                  <th scope="col" class="num">Finishers</th>
+                  <th scope="col" class="num">Avg. total</th>
+                  <th scope="col" class="num">Median total</th>
+                  <th scope="col" class="num">Avg. to par</th>
+                  <th scope="col" class="num">Under par</th>
+                  <th scope="col">Golfstat</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="Division">Boys</td><td class="num" data-label="Entrants">56</td><td class="num" data-label="Finishers">55</td><td class="num" data-label="Avg. total">218.1</td><td class="num" data-label="Median total">219.0</td><td class="num" data-label="Avg. to par">+5.1</td><td class="num" data-label="Under par">15 (27.3%)</td><td data-label="Golfstat"><a href="https://results.golfstat.com/public/leaderboards/gsnav.cfm?pg=player&amp;tid=29510">Boys' leaderboard</a></td></tr>
+                <tr><td data-label="Division">Girls</td><td class="num" data-label="Entrants">40</td><td class="num" data-label="Finishers">38</td><td class="num" data-label="Avg. total">217.9</td><td class="num" data-label="Median total">217.0</td><td class="num" data-label="Avg. to par">+4.9</td><td class="num" data-label="Under par">5 (13.2%)</td><td data-label="Golfstat"><a href="https://results.golfstat.com/public/leaderboards/gsnav.cfm?pg=player&amp;tid=29511">Girls' leaderboard</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="definitions">
+            How these figures work: entrants are all players listed on the leaderboard. Finishers have a final score.
+            Players who withdrew or otherwise did not finish stay in the entrant count only. Average and median
+            totals, average score to par, and the under-par count and share are calculated over finishers.
+            Totals cover all three rounds.
+          </p>
+          <p class="summary-download"><a href="data/junior_golf_elite_invitational_summary_2026-12-02.csv">Download the December 2, 2026 summary CSV</a> — one row per division, covering 96 entries across both boards, including 93 finishers and three withdrawals.</p>
+
+          <h3 class="subhead">Separate Toyota 2026 miniboard snapshot</h3>
+          <p class="definitions">
+            Golfstat miniboards show only the leading entries from each leaderboard, so these figures describe
+            those listed entries alone. The snapshot covers two junior events played June 23-26, 2026 and sits
+            outside the 592-player / 71-team baseline totals above.
+          </p>
+          <div class="table-scroll summary-table">
+            <table id="toyota-summary">
+              <thead>
+                <tr>
+                  <th scope="col">Division</th>
+                  <th scope="col">Board</th>
+                  <th scope="col" class="num">Listed entries</th>
+                  <th scope="col" class="num">Avg. to par</th>
+                  <th scope="col" class="num">Median to par</th>
+                  <th scope="col" class="num">Under par</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="Division">Junior Boys</td><td data-label="Board">Team</td><td class="num" data-label="Listed entries">10</td><td class="num" data-label="Avg. to par">−16.2</td><td class="num" data-label="Median to par">−18.5</td><td class="num" data-label="Under par">10 (100.0%)</td></tr>
+                <tr><td data-label="Division">Junior Boys</td><td data-label="Board">Individual</td><td class="num" data-label="Listed entries">10</td><td class="num" data-label="Avg. to par">−10.5</td><td class="num" data-label="Median to par">−10.0</td><td class="num" data-label="Under par">10 (100.0%)</td></tr>
+                <tr><td data-label="Division">Junior Girls</td><td data-label="Board">Team</td><td class="num" data-label="Listed entries">9</td><td class="num" data-label="Avg. to par">−12.4</td><td class="num" data-label="Median to par">−10.0</td><td class="num" data-label="Under par">8 (88.9%)</td></tr>
+                <tr><td data-label="Division">Junior Girls</td><td data-label="Board">Individual</td><td class="num" data-label="Listed entries">10</td><td class="num" data-label="Avg. to par">−9.8</td><td class="num" data-label="Median to par">−11.0</td><td class="num" data-label="Under par">10 (100.0%)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="summary-download"><a href="data/junior_golf_miniboard_summary_2026-08-09.csv">Download the August 9, 2026 summary CSV</a> — one row per board, covering 39 leaderboard rows.</p>
         </div>
-        <p class="note">
-          <strong>Separate Toyota 2026 miniboard snapshot:</strong>
-          <a href="data/junior_golf_miniboard_leaders_2026-08-09.csv">Download the August 9, 2026 CSV</a>
-          — 39 leaderboard rows across two junior events played June 23-26, 2026. This limited miniboard snapshot is not included in the 592-player / 71-team baseline totals above.
-        </p>
       </div>
     </section>
 
@@ -594,9 +722,10 @@
             <p>
               The pipeline keeps source evidence alongside its analysis tables. The baseline CSVs point back to
               source HTML snapshots under <code>raw/</code>. The August 9 and December 2 snapshots were first
-              published without saved sources, so matching Golfstat pages were retrieved on December 29, 2026,
+              recorded without saved sources, so matching Golfstat pages were retrieved on December 29, 2026,
               stored under <code>raw/published_snapshots/</code>, and are used to verify both files. Player
-              hometowns were removed from those copies.
+              hometowns were removed from those copies. The CSVs offered on this page summarize each snapshot
+              by division or leaderboard.
             </p>
           </div>
           <p class="note">
@@ -860,58 +989,72 @@
 
     <section>
       <div class="wrap">
-        <div class="grid-2">
-          <div class="panel">
-            <h2>Baseline Representative Leaders</h2>
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Event</th>
-                    <th>Board</th>
-                    <th>Leader</th>
-                    <th class="num">Score</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>WIAA Girls D1</td><td>Player</td><td>McKenna Nelson</td><td class="num">-6</td></tr>
-                  <tr><td>WIAA Girls D2</td><td>Player</td><td>Belle Kongshaug</td><td class="num">+9</td></tr>
-                  <tr><td>The Elite Invitational</td><td>Player</td><td>Miles Russell</td><td class="num">-7</td></tr>
-                  <tr><td>The Elite Invitational</td><td>Player</td><td>Clara Ding</td><td class="num">-6</td></tr>
-                  <tr><td>WIAA Boys D1</td><td>Team</td><td>Marquette</td><td class="num">+8</td></tr>
-                  <tr><td>Toyota Junior Boys</td><td>Team</td><td>Japan</td><td class="num">-32</td></tr>
-                  <tr><td>Toyota Junior Girls</td><td>Team</td><td>Thailand</td><td class="num">-24</td></tr>
-                  <tr><td>Elite Invitational Boys</td><td>Player</td><td>Grant DeLorenzo</td><td class="num">-2</td></tr>
-                  <tr><td>Elite Invitational Girls</td><td>Player</td><td>Asterisk Talley</td><td class="num">-5</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h2>Quality Notes</h2>
+        <div class="section-head">
+          <div>
+            <h2>Baseline Scoring Summary</h2>
             <p>
-              The June 4 baseline CSVs preserve both the displayed total and the visible round-score sum. One baseline row
-              has a mismatch between those values, which appears to come from the source page itself rather than
-              the parser. This is useful: the dataset can flag scoring anomalies without silently correcting them.
-            </p>
-            <div class="bars" style="margin-top: 18px">
-              <div class="bar-row">
-                <span class="bar-label">Rows checked</span>
-                <span class="bar-track"><span class="bar-fill" style="width: 100%"></span></span>
-                <span class="bar-value">592</span>
-              </div>
-              <div class="bar-row">
-                <span class="bar-label">Visible total mismatch</span>
-                <span class="bar-track"><span class="bar-fill" style="width: 0.2%; background: var(--red)"></span></span>
-                <span class="bar-value">1</span>
-              </div>
-            </div>
-            <p style="margin-top: 18px">
-              The next quality step is to add automated checks for duplicate player names within an event, missing
-              round values, stale homepage links, and player/team board availability.
+              Field sizes and scoring for each event in the June 4, 2026 baseline, using the same definitions as
+              the Latest Results above. Entrants are all listed players. Scoring figures cover finishers only,
+              so withdrawals and other entries without a final score are left out of them.
             </p>
           </div>
+          <p class="note">
+            Events run from two to four rounds, and course pars differ. Stroke totals and scores to par cover
+            every round of an event, so read them alongside the round count.
+          </p>
+        </div>
+        <div class="table-scroll summary-table">
+          <table id="baseline-summary">
+            <thead>
+              <tr>
+                <th scope="col">Event</th>
+                <th scope="col" class="num">Rounds</th>
+                <th scope="col" class="num">Entrants</th>
+                <th scope="col" class="num">Finishers</th>
+                <th scope="col" class="num">Avg. total</th>
+                <th scope="col" class="num">Median total</th>
+                <th scope="col" class="num">Avg. to par</th>
+                <th scope="col" class="num">Under par</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Event">WIAA Girls D1 (2024)</td><td class="num" data-label="Rounds">2</td><td class="num" data-label="Entrants">78</td><td class="num" data-label="Finishers">78</td><td class="num" data-label="Avg. total">176.6</td><td class="num" data-label="Median total">175.5</td><td class="num" data-label="Avg. to par">+32.6</td><td class="num" data-label="Under par">2 (2.6%)</td></tr>
+              <tr><td data-label="Event">WIAA Girls D2 (2024)</td><td class="num" data-label="Rounds">2</td><td class="num" data-label="Entrants">39</td><td class="num" data-label="Finishers">38</td><td class="num" data-label="Avg. total">199.2</td><td class="num" data-label="Median total">194.5</td><td class="num" data-label="Avg. to par">+55.2</td><td class="num" data-label="Under par">0 (0.0%)</td></tr>
+              <tr><td data-label="Event">Elite Invitational Boys (2024)</td><td class="num" data-label="Rounds">3</td><td class="num" data-label="Entrants">66</td><td class="num" data-label="Finishers">63</td><td class="num" data-label="Avg. total">217.6</td><td class="num" data-label="Median total">218.0</td><td class="num" data-label="Avg. to par">+7.6</td><td class="num" data-label="Under par">8 (12.7%)</td></tr>
+              <tr><td data-label="Event">Elite Invitational Girls (2024)</td><td class="num" data-label="Rounds">3</td><td class="num" data-label="Entrants">42</td><td class="num" data-label="Finishers">39</td><td class="num" data-label="Avg. total">223.4</td><td class="num" data-label="Median total">223.0</td><td class="num" data-label="Avg. to par">+7.4</td><td class="num" data-label="Under par">9 (23.1%)</td></tr>
+              <tr><td data-label="Event">WIAA Boys D1 (2025)</td><td class="num" data-label="Rounds">2</td><td class="num" data-label="Entrants">104</td><td class="num" data-label="Finishers">103</td><td class="num" data-label="Avg. total">160.1</td><td class="num" data-label="Median total">159.0</td><td class="num" data-label="Avg. to par">+16.1</td><td class="num" data-label="Under par">4 (3.9%)</td></tr>
+              <tr><td data-label="Event">WIAA Boys D2 (2025)</td><td class="num" data-label="Rounds">2</td><td class="num" data-label="Entrants">52</td><td class="num" data-label="Finishers">52</td><td class="num" data-label="Avg. total">168.9</td><td class="num" data-label="Median total">166.5</td><td class="num" data-label="Avg. to par">+24.9</td><td class="num" data-label="Under par">0 (0.0%)</td></tr>
+              <tr><td data-label="Event">WIAA Boys D3 (2025)</td><td class="num" data-label="Rounds">2</td><td class="num" data-label="Entrants">52</td><td class="num" data-label="Finishers">52</td><td class="num" data-label="Avg. total">176.0</td><td class="num" data-label="Median total">174.0</td><td class="num" data-label="Avg. to par">+32.0</td><td class="num" data-label="Under par">0 (0.0%)</td></tr>
+              <tr><td data-label="Event">Toyota Junior Boys (2025)</td><td class="num" data-label="Rounds">4</td><td class="num" data-label="Entrants">36</td><td class="num" data-label="Finishers">36</td><td class="num" data-label="Avg. total">282.7</td><td class="num" data-label="Median total">283.0</td><td class="num" data-label="Avg. to par">−1.3</td><td class="num" data-label="Under par">18 (50.0%)</td></tr>
+              <tr><td data-label="Event">Toyota Junior Girls (2025)</td><td class="num" data-label="Rounds">4</td><td class="num" data-label="Entrants">27</td><td class="num" data-label="Finishers">27</td><td class="num" data-label="Avg. total">291.4</td><td class="num" data-label="Median total">286.0</td><td class="num" data-label="Avg. to par">+3.4</td><td class="num" data-label="Under par">15 (55.6%)</td></tr>
+              <tr><td data-label="Event">Elite Invitational Boys (2025)</td><td class="num" data-label="Rounds">3</td><td class="num" data-label="Entrants">63</td><td class="num" data-label="Finishers">60</td><td class="num" data-label="Avg. total">220.3</td><td class="num" data-label="Median total">219.0</td><td class="num" data-label="Avg. to par">+10.3</td><td class="num" data-label="Under par">1 (1.7%)</td></tr>
+              <tr><td data-label="Event">Elite Invitational Girls (2025)</td><td class="num" data-label="Rounds">3</td><td class="num" data-label="Entrants">33</td><td class="num" data-label="Finishers">32</td><td class="num" data-label="Avg. total">222.9</td><td class="num" data-label="Median total">222.5</td><td class="num" data-label="Avg. to par">+12.9</td><td class="num" data-label="Under par">1 (3.1%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel stacked-panel">
+          <h2>Quality Notes</h2>
+          <p>
+            The June 4 baseline CSVs preserve both the displayed total and the visible round-score sum. One baseline row
+            has a mismatch between those values, which appears to come from the source page itself rather than
+            the parser. This is useful: the dataset can flag scoring anomalies without silently correcting them.
+          </p>
+          <div class="bars" style="margin-top: 18px">
+            <div class="bar-row">
+              <span class="bar-label">Rows checked</span>
+              <span class="bar-track"><span class="bar-fill" style="width: 100%"></span></span>
+              <span class="bar-value">592</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Visible total mismatch</span>
+              <span class="bar-track"><span class="bar-fill" style="width: 0.2%; background: var(--red)"></span></span>
+              <span class="bar-value">1</span>
+            </div>
+          </div>
+          <p style="margin-top: 18px">
+            The next quality step is to add automated checks for duplicate player names within an event, missing
+            round values, stale homepage links, and player/team board availability.
+          </p>
         </div>
       </div>
     </section>
@@ -1046,13 +1189,13 @@
             <tbody>
               <tr>
                 <td>Top Finisher Card</td>
-                <td>Peyton Albers, Drake Card, Payton Haugen, McKenna Nelson</td>
+                <td>An opt-in athlete sharing their own high finish at a state championship</td>
                 <td>Tied for the top. Built for the spotlight.</td>
                 <td>Build your GKZiD card and give your result a home.</td>
               </tr>
               <tr>
                 <td>Team Roster Card</td>
-                <td>Marquette, Hudson, Divine Savior Holy Angels, Prescott</td>
+                <td>Example High School team at a state championship</td>
                 <td>One team. Every player. One digital roster.</td>
                 <td>Coaches and team parents: want a roster card drop?</td>
               </tr>

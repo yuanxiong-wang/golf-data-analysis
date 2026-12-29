@@ -9,6 +9,7 @@ Obsidian vault for golf leaderboard data, analysis scripts, and weekly reports.
 - `reports/` stores Markdown analysis reports.
 - `scripts/` stores reproducible parsing and report-generation scripts.
 - `docs/junior-golf-report/index.html` is the boss-facing HTML report page.
+- `tests/` checks the published report and its CSV snapshots.
 
 ## Start Here
 
@@ -25,7 +26,31 @@ python3 scripts/build_weekly_report.py
 
 The current report uses Golfstat tournament ID `26416` for The Carolina Cup.
 
-## Import FlareMo Inbox
+## Publish Report Snapshots
+
+```sh
+python3 scripts/build_published_snapshots.py
+python3 -m unittest discover -s tests
+```
+
+The first command rebuilds the December 2, 2026 Elite Invitational CSV. It also
+compares the August 9, 2026 Toyota CSV with its saved miniboards and leaves that
+file untouched, because its tiebreak notes were entered by hand. Pass `--check`
+to verify without writing.
+
+The source pages in `raw/published_snapshots/retrieved_2026-12-29/` were
+downloaded after both snapshots were published. Player hometowns were removed
+from those Elite Invitational leaderboard copies, since the published CSV
+leaves them out.
+
+GitHub Actions runs the tests on every pull request and every push to `main`.
+When you add a snapshot, save its source pages and register it in
+`scripts/build_published_snapshots.py`.
+
+## Import FlareMo Inbox (Local Only)
+
+This script is kept locally and is excluded from Git by `.gitignore`. Fresh
+clones do not include it. Where it is installed, run:
 
 ```sh
 export FLAREMO_URL="https://your-flaremo.example.com"

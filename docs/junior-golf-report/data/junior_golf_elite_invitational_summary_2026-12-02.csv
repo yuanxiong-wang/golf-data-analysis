@@ -1,0 +1,3 @@
+captured_on,event,event_dates,division,tournament_id,entrants,finishers,did_not_finish,rounds,avg_total,median_total,avg_to_par,median_to_par,under_par,under_par_pct,source_url
+2026-12-02,The Elite Invitational Boys,2026-11-05 to 2026-11-07,Boys,29510,56,55,1,3,218.1,219.0,+5.1,+6.0,15,27.3,https://results.golfstat.com/public/leaderboards/gsnav.cfm?pg=player&tid=29510
+2026-12-02,The Elite Invitational Girls,2026-11-05 to 2026-11-07,Girls,29511,40,38,2,3,217.9,217.0,+4.9,+4.0,5,13.2,https://results.golfstat.com/public/leaderboards/gsnav.cfm?pg=player&tid=29511

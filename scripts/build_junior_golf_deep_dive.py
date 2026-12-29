@@ -106,7 +106,7 @@ def parse_event_archive() -> list[dict[str, str]]:
     return rows
 
 
-def parse_event_detail_pages() -> list[dict[str, str]]:
+def parse_event_detail_pages(pages_dir: Path = JUNIOR_PAGES) -> list[dict[str, str]]:
     rows: list[dict[str, str]] = []
     pattern = re.compile(
         r'<td class="tableEntry" nowrap>(?P<dates>.*?)</td>\s*'
@@ -116,7 +116,7 @@ def parse_event_detail_pages() -> list[dict[str, str]]:
         r'<td class="tableEntry">(?P<status>.*?)</td>',
         re.S,
     )
-    for path in sorted(JUNIOR_PAGES.glob("event_*.html")):
+    for path in sorted(pages_dir.glob("event_*.html")):
         event_id = re.search(r"event_(\d+)\.html", path.name)
         text = path.read_text(encoding="utf-8", errors="replace")
         for match in pattern.finditer(text):
@@ -146,9 +146,11 @@ def parse_homepage_junior_boards() -> list[dict[str, str]]:
     return rows
 
 
-def parse_miniboard_leaders(junior_tids: set[str]) -> list[dict[str, str]]:
+def parse_miniboard_leaders(
+    junior_tids: set[str], miniboards_dir: Path = MINIBOARDS
+) -> list[dict[str, str]]:
     rows: list[dict[str, str]] = []
-    for path in sorted(MINIBOARDS.glob("*leaderboard_*.html")):
+    for path in sorted(miniboards_dir.glob("*leaderboard_*.html")):
         tid_match = re.search(r"leaderboard_(\d+)\.html", path.name)
         if not tid_match or tid_match.group(1) not in junior_tids:
             continue
